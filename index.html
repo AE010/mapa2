@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sinergia Digital Sustentable - Actividad 009</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="text/javascript" src="https://unpkg.com/vis-network/standalone/umd/vis-network.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        #network-container { height: 700px; width: 100%; border-radius: 0.75rem; }
+        /* Personalización de barra de desplazamiento para el modal */
+        .custom-scroll::-webkit-scrollbar { width: 6px; }
+        .custom-scroll::-webkit-scrollbar-track { background: #0f172a; }
+        .custom-scroll::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 min-h-screen flex flex-col">
+
+    <header class="border-b border-slate-800 bg-slate-950/90 backdrop-blur px-6 py-4 sticky top-0 z-40 shadow-md">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
+            <div>
+                <span class="text-xs font-bold text-emerald-400 uppercase tracking-widest bg-emerald-950/60 px-2.5 py-0.5 rounded-full border border-emerald-800">Evaluación Fase 4</span>
+                <h1 class="text-2xl font-black bg-gradient-to-r from-emerald-400 via-sky-400 to-amber-400 bg-clip-text text-transparent mt-1">
+                    Trinomio Tecnológico Sostenible
+                </h1>
+                <p class="text-slate-400 text-xs mt-0.5">Mapa interactivo multinivel indexado con el reporte macroeconómico y tecnológico de vanguardia (2020-2026)</p>
+            </div>
+           
+        </div>
+    </header>
+
+    <main class="flex-1 max-w-7xl w-full mx-auto p-4 md:p-6 grid grid-cols-1 lg:grid-cols-4 gap-6">
+        
+        <div class="lg:col-span-1 space-y-4 flex flex-col justify-between">
+            <div class="space-y-4">
+                <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800 shadow-sm">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2 flex items-center gap-1.5">
+                        <i data-lucide="search" class="w-3.5 h-3.5 text-sky-400"></i> Indexador de Conceptos
+                    </label>
+                    <input type="text" id="node-search" placeholder="Ej. DeepMind, PUE, Framework, Mx..." 
+                           class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-sky-500 text-slate-200 placeholder-slate-500 font-medium">
+                </div>
+
+                <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800 space-y-3 shadow-sm">
+                    <h3 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
+                        <i data-lucide="layers" class="w-3.5 h-3.5 text-emerald-400"></i> Código de Red por Pilares
+                    </h3>
+                    <div class="space-y-2 text-xs">
+                        <div class="flex items-center gap-3 p-2 rounded-lg bg-slate-900/40 border border-slate-800/50">
+                            <span class="w-3 h-3 rounded-full bg-emerald-500 shadow-[0_0_8px_#10b981]"></span>
+                            <div>
+                                <p class="font-bold text-emerald-300">1. Economía Circular</p>
+                                <p class="text-[10px] text-slate-400">Principios 9R, E-waste, Mx, Repuestos</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-2 rounded-lg bg-slate-900/40 border border-slate-800/50">
+                            <span class="w-3 h-3 rounded-full bg-sky-500 shadow-[0_0_8px_#0ea5e9]"></span>
+                            <div>
+                                <p class="font-bold text-sky-300">2. Cloud Sostenible</p>
+                                <p class="text-[10px] text-slate-400">PUE, Carbon-Aware, Serverless, Hyperscale</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-2 rounded-lg bg-slate-900/40 border border-slate-800/50">
+                            <span class="w-3 h-3 rounded-full bg-amber-500 shadow-[0_0_8px_#f59e0b]"></span>
+                            <div>
+                                <p class="font-bold text-amber-300">3. Inteligencia Artificial</p>
+                                <p class="text-[10px] text-slate-400">Mitigación, Smart Grids, TinyML, MWh</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-3 p-2 rounded-lg bg-slate-900/40 border border-slate-800/50">
+                            <span class="w-3 h-3 rounded-full bg-indigo-500 shadow-[0_0_8px_#6366f1]"></span>
+                            <div>
+                                <p class="font-bold text-indigo-300">4. Sinergias e Integración</p>
+                                <p class="text-[10px] text-slate-400">Quantum, ADN Data, Redes Bioinspiradas</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-950/40 p-4 rounded-xl border border-slate-800/80 text-xs text-slate-400 space-y-2">
+                    <p class="font-bold text-slate-300 flex items-center gap-1.5">
+                        <i data-lucide="info" class="w-4 h-4 text-amber-400"></i> Capa de Detalle Nivel 3
+                    </p>
+                    <p class="leading-relaxed">El lienzo modela las fuerzas físicas en tiempo real. <strong>Haz clic en los nodos perimetrales</strong> para lanzar el modal analítico con los impactos numéricos (2020-2025), marcos regulatorios y URLs institucionales oficiales.</p>
+                </div>
+            </div>
+
+           
+        </div>
+
+        <div class="lg:col-span-3 bg-slate-950 rounded-2xl border border-slate-800 p-4 relative shadow-2xl flex flex-col min-h-[600px] lg:min-h-0">
+            <div class="absolute top-6 right-6安全 z-10 bg-slate-900/90 backdrop-blur border border-slate-700 px-3 py-1.5 rounded-full text-xs text-slate-300 flex items-center gap-2 shadow-lg">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+               
+            </div>
+            <div id="network-container" class="flex-1 bg-slate-950/20"></div>
+        </div>
+
+    </main>
+
+    <div id="info-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto shadow-2xl flex flex-col transform scale-95 transition-all duration-300 custom-scroll">
+            
+            <div class="p-6 border-b border-slate-800 flex justify-between items-start sticky top-0 bg-slate-900 z-10">
+                <div>
+                    <span id="modal-category-badge" class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">CATEGORÍA</span>
+                    <h2 id="modal-title" class="text-xl font-black mt-2 text-white">Título Detallado del Concepto</h2>
+                </div>
+                <button onclick="closeModal()" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition shadow">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 space-y-5 text-sm leading-relaxed">
+                <div class="space-y-1">
+                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                        <i data-lucide="file-text" class="w-3.5 h-3.5 text-sky-400"></i> Fundamentos y Definición Clave
+                    </h4>
+                    <p id="modal-description" class="text-slate-300 font-normal"></p>
+                </div>
+
+                <div class="space-y-1">
+                    <h4 class="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
+                        <i data-lucide="check-square" class="w-3.5 h-3.5 text-emerald-400"></i> Aplicaciones Prácticas e Implementación
+                    </h4>
+                    <ul id="modal-applications" class="list-disc list-inside text-slate-300 space-y-1 pl-1 text-xs"></ul>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-1">
+                    <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800 space-y-1 shadow-inner">
+                        <h4 class="text-xs font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+                            <i data-lucide="bar-chart-2" class="w-3.5 h-3.5"></i> Impacto Ambiental Cuantificable
+                        </h4>
+                        <p id="modal-impact" class="text-slate-200 text-xs font-mono bg-slate-900/80 p-2.5 rounded border border-slate-800 text-emerald-400"></p>
+                    </div>
+                    <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800 space-y-1 shadow-inner">
+                        <h4 class="text-xs font-bold text-sky-400 uppercase tracking-wider flex items-center gap-1.5">
+                            <i data-lucide="briefcase" class="w-3.5 h-3.5"></i> Casos de Estudio y Organizaciones
+                        </h4>
+                        <p id="modal-cases" class="text-slate-300 text-xs"></p>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800 space-y-1 shadow-inner">
+                        <h4 class="text-xs font-bold text-indigo-400 uppercase tracking-wider flex items-center gap-1.5">
+                            <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Marco Normativo Regulatorio
+                        </h4>
+                        <p id="modal-regulatory" class="text-slate-300 text-xs"></p>
+                    </div>
+                    <div class="bg-slate-950/60 p-4 rounded-xl border border-slate-800 space-y-1 shadow-inner">
+                        <h4 class="text-xs font-bold text-purple-400 uppercase tracking-wider flex items-center gap-1.5">
+                            <i data-lucide="trending-up" class="w-3.5 h-3.5"></i> Tendencias Futuras Estructuradas
+                        </h4>
+                        <p id="modal-trends" class="text-slate-300 text-xs"></p>
+                    </div>
+                </div>
+
+                <div class="pt-3 border-t border-slate-800 flex flex-wrap gap-2 items-center justify-between text-xs">
+                    <span class="text-slate-500 font-medium">Validación de fuentes (2020-2026):</span>
+                    <div id="modal-links" class="flex flex-wrap gap-1.5"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const nodesDataDetail = {
+            // PILAR 1: ECONOMÍA CIRCULAR
+            101: {
+                title: "Concepto e Importancia de la Economía Circular",
+                category: "Economía Circular",
+                badgeClass: "bg-emerald-950 text-emerald-300 border border-emerald-800",
+                description: "Paradigma económico regenerativo diseñado para desacoplar el crecimiento económico global del consumo de recursos finitos, priorizando ciclos cerrados de materiales.",
+                applications: [
+                    "Implementación de pasaportes digitales para componentes electrónicos complejos.",
+                    "Análisis de ciclo de vida (LCA) automatizado desde fases tempranas de diseño.",
+                    "Sistemas cerrados de logística inversa corporativa."
+                ],
+                impact: "Previene la fuga de materiales valiosos del flujo económico y mitiga directamente las emisiones globales de gases de efecto invernadero del sector de manufactura pesada.",
+                cases: "Ellen MacArthur Foundation, World Economic Forum Circular Economy Initiative.",
+                regulatory: "Plan de Acción para la Economía Circular de la Unión Europea, Directivas sobre Ecodiseño.",
+                trends: "Integración masiva de trazabilidad inmutable mediante libros contables distribuidos.",
+                links: [{ name: "Ellen MacArthur", url: "https://www.ellenmacarthurfoundation.org" }]
+            },
+            102: {
+                title: "Principios Operativos 9R (Reducir, Reutilizar, Reciclar, Rediseñar)",
+                category: "Economía Circular",
+                badgeClass: "bg-emerald-950 text-emerald-300 border border-emerald-800",
+                description: "Marco jerárquico de acción sobre los recursos, donde se priorizan las estrategias de prevención (Rediseñar, Reducir) sobre las de recuperación terminal (Reciclar).",
+                applications: [
+                    "Rediseño estructural para supresión de uniones adhesivas irreversibles.",
+                    "Plataformas para la reutilización de componentes de servidores corporativos descatalogados.",
+                    "Reciclaje químico selectivo de metales raros y preciosos."
+                ],
+                impact: "La priorización del Rediseño disminuye hasta un 80% los impactos ambientales asociados al fin de vida útil de los dispositivos electrónicos modernos.",
+                cases: "Iniciativas de estandarización industrial globales, frameworks de diseño circular corporativos.",
+                regulatory: "ISO/TC 323 (Estándares internacionales de Economía Circular en consolidación activa).",
+                trends: "Automatización de la clasificación de componentes bajo la matriz de decisión 9R por visión robótica.",
+                links: [{ name: "ISO Circular Economy", url: "https://www.iso.org" }]
+            },
+            103: {
+                title: "Economía Lineal vs. Circular: Diferencias Clave",
+                category: "Economía Circular",
+                badgeClass: "bg-emerald-950 text-emerald-300 border border-emerald-800",
+                description: "Oposición estructural entre el modelo extractivo tradicional ('tomar-hacer-desechar') y el modelo circular enfocado en la retención infinita de valor energético y de materiales.",
+                applications: [
+                    "Transición de modelos transaccionales de venta de hardware a esquemas de Producto como Servicio (PaaS).",
+                    "Sustitución de insumos vírgenes por flujos secundarios reciclados de alta pureza.",
+                    "Contabilidad corporativa basada en capital natural y flujos cerrados."
+                ],
+                impact: "Reduce la dependencia global de la minería de tierras raras vírgenes y erradica los vertederos masivos de residuos tecnológicos sin tratamiento.",
+                cases: "Estudios comparativos macroeconómicos de la OCDE y reportes de resiliencia de materiales.",
+                regulatory: "Políticas macroeconómicas de la Unión Europea, estrategias nacionales net-zero.",
+                trends: "Simulación predictiva del retorno de inversión en la transición de lineal a circular.",
+                links: [{ name: "OCDE Metrics", url: "https://www.oecd.org" }]
+            },
+            104: {
+                title: "Hardware Sostenible y Dispositivos Modulares",
+                category: "Economía Circular",
+                badgeClass: "bg-emerald-950 text-emerald-300 border border-emerald-800",
+                description: "Filosofía de diseño de hardware que permite a los usuarios reparar, expandir y actualizar dispositivos de forma independiente gracias a componentes modulares libres.",
+                applications: [
+                    "Laptops con tarjetas madres, puertos y pantallas reemplazables magnéticamente.",
+                    "Smartphones con módulos independientes de cámara y batería sin adhesivos de resina.",
+                    "Diseños industriales abiertos con guías públicas de libre reparación."
+                ],
+                impact: "Extensión demostrada de la vida útil de laptops empresariales de un promedio de 3 años a más de 7 años, abatiendo la huella de manufactura inicial.",
+                cases: "Framework Laptop, Fairphone 5 (Smartphones éticos y con índice alto de reparabilidad).",
+                regulatory: "Directiva de Derecho a Reparar de la UE (Right to Repair), Índices de reparabilidad obligatorios en Francia.",
+                trends: "Motherboards y chasis construidos enteramente de polímeros reforzados de base bio e ingeniería modular de encastre rápido.",
+                links: [{ name: "Framework Support", url: "https://frame.work" }, { name: "Fairphone Research", url: "https://www.fairphone.com" }]
+            },
+            105: {
+                title: "Gestión Avanzada de E-Waste y Procesos de Reciclaje",
+                category: "Economía Circular",
+                badgeClass: "bg-emerald-950 text-emerald-300 border border-emerald-800",
+                description: "Sistemas industriales automatizados orientados a la recuperación de metales valiosos y descontaminación de desechos electrónicos mediante robots de alta precisión.",
+                applications: [
+                    "Desensamblaje automatizado de smartphones para aislamiento selectivo de imanes de tierras raras.",
+                    "Plataformas globales B2C de distribución y certificación de dispositivos electrónicos reacondicionados.",
+                    "Procesos metalúrgicos avanzados de minería urbana con bajas emisiones."
+                ],
+                impact: "Procesamiento robótico capaz de desarmar hasta 240 unidades de teléfonos por hora, recuperando cobalto, cobre y oro con pureza equivalente a minería primaria.",
+                cases: "Robot Daisy de Apple, Centros Circulares de Microsoft, Back Market (Reacondicionamiento masivo).",
+                regulatory: "Convenio de Basilea sobre el control de movimientos transfronterizos de desechos peligrosos, Certificación R2v3.",
+                trends: "Uso de robots con algoritmos de aprendizaje profundo especializados en identificar y extraer aleaciones raras.",
+                links: [{ name: "Apple Env", url: "https://www.apple.com/environment" }, { name: "Back Market Cert", url: "https://www.backmarket.com" }]
+            },
+            106: {
+                title: "Estrategias de Mitigación frente a la Obsolescencia Programada",
+                category: "Economía Circular",
+                badgeClass: "bg-emerald-950 text-emerald-300 border border-emerald-800",
+                description: "Contramedidas técnicas, legales y de diseño para neutralizar la limitación deliberada de la vida útil de los productos tecnológicos por parte de los fabricantes.",
+                applications: [
+                    "Soporte extendido obligatorio de actualizaciones de software y sistemas operativos para hardware antiguo.",
+                    "Liberación de esquemas electrónicos y venta abierta de piezas de repuesto originales.",
+                    "Diseño de firmware de código abierto para evitar bloqueos remotos de hardware."
+                ],
+                impact: "Evita el descarte prematuro de millones de dispositivos plenamente funcionales a nivel de hardware, reduciendo la curva exponencial de generación de e-waste.",
+                cases: "Políticas de soporte extendido a 7 años de actualizaciones (Google Pixel / Samsung), Dell Concept Luna.",
+                regulatory: "Leyes europeas de prohibición de obsolescencia forzada, normativas de la FTC sobre libre reparación.",
+                trends: "Garantías obligatorias de hardware extendidas por ley hasta los 5 o 10 años en mercados internacionales.",
+                links: [{ name: "Dell Concept Luna", url: "https://www.dell.com" }]
+            },
+            107: {
+                title: "Energías Renovables en Manufactura Tecnológica",
+                category: "Economía Circular",
+                badgeClass: "bg-emerald-950 text-emerald-300 border border-emerald-800",
+                description: "Suministro e integración directa de fuentes energéticas limpias de generación local dentro de los procesos de manufactura masiva de tecnologías de almacenamiento y hardware.",
+                applications: [
+                    "Techados solares masivos interconectados con almacenamiento de baterías industriales en fábricas.",
+                    "Contratos de compra de energía limpia de base regional (PPAs) para cadenas de suministro secundarias.",
+                    "Optimización térmica de plantas automotrices y electrónicas mediante calor residual."
+                ],
+                impact: "Abatimiento drástico de las emisiones de Alcance 1 y 2 en la producción de celdas de almacenamiento y componentes críticos microelectrónicos.",
+                cases: "Tesla Gigafactory (Nevada/Texas), Plantas de fundición de aluminio verde aliadas de marcas tecnológicas.",
+                regulatory: "Políticas federales de incentivos a las energías limpias, Directiva de Energías Renovables de la UE.",
+                trends: "Fábricas con balances energéticos netos positivos operadas bajo redes de hidrógeno verde.",
+                links: [{ name: "Tesla Sustainability", url: "https://www.tesla.com/sustainability" }]
+            },
+            108: {
+                title: "Casos de Éxito e Impacto Reciente en México",
+                category: "Economía Circular",
+                badgeClass: "bg-emerald-950 text-emerald-300 border border-emerald-800",
+                description: "Adopción, transformación y despliegue del marco de economía circular por parte de corporaciones e industrias líderes asentadas en territorio nacional mexicano.",
+                applications: [
+                    "Logística inversa soportada en algoritmos de ruteo eficiente para recuperación de envases multimaterial.",
+                    "Coprecesamiento industrial de residuos plásticos complejos para su incorporación en cadenas de infraestructura.",
+                    "Plataformas de economía circular compartida para PyMEs del Bajío y Centro de México."
+                ],
+                impact: "Mitigación y procesamiento local sobre las más de 1.2 millones de toneladas de e-waste anuales estimadas en el país, elevando las tasas de reciclaje formal regional.",
+                cases: "Grupo Bimbo (Logística y empaques compostables), CEMEX (Concreto circular con agregados reciclados), FEMSA.",
+                regulatory: "Ley General para la Prevención y Gestión Integral de los Residuos (LGPGIR), Ley de Economía Circular de la CDMX.",
+                trends: "Desarrollo de parques industriales de simbiosis ecológica y hubs especializados de reciclaje electrónico avanzados en LATAM.",
+                links: [{ name: "SEMARNAT Circular", url: "https://www.gob.mx/semarnat" }]
+            },
+
+            // PILAR 2: CLOUD COMPUTING
+            201: {
+                title: "Data Centers de Hiperescala Eficientes",
+                category: "Cloud Computing",
+                badgeClass: "bg-sky-950 text-sky-300 border border-sky-800",
+                description: "Infraestructuras de procesamiento de datos masivas centralizadas diseñadas bajo estrictas arquitecturas de optimización del uso de recursos energéticos y térmicos.",
+                applications: [
+                    "Sistemas de enfriamiento por inmersión líquida directa al chip utilizando fluidos dieléctricos.",
+                    "Uso de flujos de aire frío externo (Free-cooling) en zonas geográficas septentrionales.",
+                    "Distribución inteligente de energía interna mediante subestaciones eficientes sin transformadores redundantes."
+                ],
+                impact: "Operación optimizada con métricas PUE (Power Usage Effectiveness) líderes en la industria de hasta un 1.06, erradicando el desperdicio térmico tradicional.",
+                cases: "Google Data Center en Hamina (Finlandia), Infraestructuras de Azure y AWS a escala internacional.",
+                regulatory: "Pacto de Centros de Datos Climáticamente Neutrales de la Unión Europea, Estándar ISO/IEC 30134.",
+                trends: "Centros de datos sumergidos en lechos marinos profundos para aprovechamiento pasivo de la temperatura del agua.",
+                links: [{ name: "Google Data Centers", url: "https://www.google.com/about/datacenters" }]
+            },
+            202: {
+                title: "Integración de Energías Limpias y Contratos PPA",
+                category: "Cloud Computing",
+                badgeClass: "bg-sky-950 text-sky-300 border border-sky-800",
+                description: "Estrategia de adquisición y financiamiento directo de infraestructura renovable mediante acuerdos corporativos de compra de energía (PPAs) a largo plazo para neutralizar el consumo de la nube.",
+                applications: [
+                    "Financiamiento masivo de granjas solares y eólicas dedicadas a inyectar energía limpia a las redes locales.",
+                    "Casamiento dinámico de cargas con generación limpia por bloques de horarios.",
+                    "Uso de almacenamiento en baterías de gran escala para mitigar la intermitencia solar/eólica."
+                ],
+                impact: "Logro de operaciones equivalentes al 100% de energía renovable anual combinada, con metas de descarbonización total en tiempo real 24/7.",
+                cases: "Google Cloud Carbon-Free, Granjas Solares de Microsoft Azure, Inversiones globales renovables de AWS.",
+                regulatory: "Directivas corporativas de gobernanza e informes de sostenibilidad ESG, lineamientos de la RE100.",
+                trends: "Uso de energía geotérmica profunda y reactores modulares nucleares limpios dedicados en exclusiva para nubes de IA.",
+                links: [{ name: "AWS Sustainability", url: "https://sustainability.aboutamazon.com" }]
+            },
+            203: {
+                title: "Compromisos Corporativos Net-Zero y Carbono Neutralidad",
+                category: "Cloud Computing",
+                badgeClass: "bg-sky-950 text-sky-300 border border-sky-800",
+                description: "Estrategias e hitos temporales vinculantes adoptados por los gigantes tecnológicos para eliminar por completo su huella neta de carbono en toda la cadena de valor.",
+                applications: [
+                    "Inversión masiva en carteras globales de remoción y secuestro físico de carbono atmosférico.",
+                    "Ecodiseño estricto de oficinas corporativas y complejos logísticos globales.",
+                    "Auditorías ambientales obligatorias aplicadas a todos los proveedores secundarios de hardware."
+                ],
+                impact: "Metas agresivas fijadas para alcanzar el balance Net-Zero de emisiones de gases de efecto invernadero o la negatividad de carbono operativa completa para el periodo 2030-2040.",
+                cases: "Compromiso de Carbono Negativo de Microsoft para 2030, Compromiso Climático de Amazon (The Climate Pledge) para 2040.",
+                regulatory: "Metas Net-Zero alineadas formalmente con el Acuerdo de París de la ONU y los objetivos de reducción del IPCC.",
+                trends: "Fondeo corporativo directo para el escalamiento de tecnologías disruptivas de captura directa de aire (DAC).",
+                links: [{ name: "Microsoft Climate Action", url: "https://www.microsoft.com/sustainability" }]
+            },
+            204: {
+                title: "Modelos Arquitectónicos Sostenibles (IaaS vs. SaaS)",
+                category: "Cloud Computing",
+                badgeClass: "bg-sky-950 text-sky-300 border border-sky-800",
+                description: "Eficiencia sistémica derivada de la consolidación de cargas físicas dispersas de servidores locales de empresas hacia infraestructuras centralizadas virtualizadas y optimizadas de nube.",
+                applications: [
+                    "Migración de servidores físicos subutilizados hacia instancias virtualizadas elásticas hiperdensas (IaaS).",
+                    "Adopción de aplicaciones de software multi-inquilino de alta eficiencia compartida (SaaS).",
+                    "Orquestación dinámica y automatizada de ciclos de encendido/apagado de recursos lógicos."
+                ],
+                impact: "Reducción promedio demostrada del 84% de las emisiones de carbono operativas al migrar arquitecturas informáticas locales heredadas (on-premise) hacia la nube pública.",
+                cases: "Casos de éxito documentados en reportes macro de migración hacia nubes públicas por consultoras ambientales.",
+                regulatory: "Directiva de Reportes de Sostenibilidad Corporativa (CSRD) de la Unión Europea.",
+                trends: "Modelos de asignación algorítmica de recursos con conciencia del costo de carbono implícito por región geográfica.",
+                links: [{ name: "WRI Insights", url: "https://www.wri.org" }]
+            },
+            205: {
+                title: "Tecnologías de Cómputo Sostenible (Serverless y Edge)",
+                category: "Cloud Computing",
+                badgeClass: "bg-sky-950 text-sky-300 border border-sky-800",
+                description: "Paradigmas lógicos de programación e infraestructura que ejecutan código estrictamente bajo demanda, erradicando el desperdicio energético de servidores en ralentí.",
+                applications: [
+                    "Arquitecturas de funciones como servicio (FaaS) que escalan instantáneamente a cero cuando no hay peticiones.",
+                    "Procesamiento perimetral (Edge Computing) para filtrar y consolidar datos en el origen antes del envío a la nube.",
+                    "Contenerización ligera y automatizada de microservicios críticos corporativos."
+                ],
+                impact: "Minimiza la potencia basal consumida en centros de cómputo al eliminar la asignación estática de servidores dedicados sobre dimensionados.",
+                cases: "AWS Lambda, Google Cloud Functions, Cloudflare Workers, despliegues de Edge en telecomunicaciones.",
+                regulatory: "Estándares y recomendaciones de Green Software Foundation para la optimización de código nativo cloud.",
+                trends: "Frameworks de desarrollo que integran de forma nativa métricas de consumo en Joules por línea de ejecución de código.",
+                links: [{ name: "Green Software Foundation", url: "https://greensoftware.foundation" }]
+            },
+            206: {
+                title: "Plataformas de Contabilidad Ambiental de Carbono",
+                category: "Cloud Computing",
+                badgeClass: "bg-sky-950 text-sky-300 border border-sky-800",
+                description: "Herramientas de software nativas integradas por proveedores de nube que calculan y exponen de forma transparente el impacto de emisiones de los clientes.",
+                applications: [
+                    "Tableros interactivos de emisiones de Alcance 1, 2 y 3 para la elaboración de reportes contables auditables.",
+                    "Recomendadores inteligentes que sugieren apagar o migrar instancias de procesamiento inactivas.",
+                    "APIs de monitoreo ambiental integradas de forma nativa en sistemas de despliegue continuo."
+                ],
+                impact: "Habilita a miles de organizaciones globales a rastrear, auditar y reducir activamente millones de toneladas de CO2e asociadas a su infraestructura digital.",
+                cases: "Google Carbon Sense Suite, Microsoft Sustainability Calculator, AWS Customer Carbon Footprint Tool.",
+                regulatory: "Regulaciones de divulgación del clima propuestas por la SEC (EE.UU.), Taxonomía Verde Europea.",
+                trends: "Sistemas contables de carbono automatizados operando en tiempo real mediante contratos e integraciones de software.",
+                links: [{ name: "Google Carbon Sense", url: "https://cloud.google.com/sustainability/carbon-sense" }]
+            },
+            207: {
+                title: "Certificaciones Ambientales e Informes Globales de Sostenibilidad",
+                category: "Cloud Computing",
+                badgeClass: "bg-sky-950 text-sky-300 border border-sky-800",
+                description: "Marcos normativos, auditorías independientes y certificaciones internacionales que validan la excelencia constructiva y el desempeño ecológico de la infraestructura cloud.",
+                applications: [
+                    "Diseño e ingeniería de inmuebles tecnológicos bajo normativas estrictas de eficiencia hídrica y materiales.",
+                    "Auditorías anuales abiertas de contabilidad ambiental publicadas para mercados bursátiles globales.",
+                    "Certificación de procesos de descarte seguros y circulares de componentes de almacenamiento de datos."
+                ],
+                impact: "Asegura el cumplimiento verificado de estándares mínimos en el consumo de recursos de los centros de procesamiento a nivel macro global.",
+                cases: "Certificaciones LEED v4/v4.1 de Centros de Datos de Hiperescala, Informes corporativos de auditorías CDP.",
+                regulatory: "GRESB Data Center Assessment, Estándares globales de reporte GRI (Global Reporting Initiative).",
+                trends: "Estandarización de la contabilidad de Efectividad en el Uso del Agua (WUE) a nivel de regulaciones gubernamentales obligatorias.",
+                links: [{ name: "USGBC LEED Data Centers", url: "https://www.usgbc.org" }]
+            },
+
+            // PILAR 3: INTELIGENCIA ARTIFICIAL
+            301: {
+                title: "Optimización Termodinámica Industrial e Inteligencia Artificial",
+                category: "Inteligencia Artificial",
+                badgeClass: "bg-amber-950 text-amber-300 border border-amber-800",
+                description: "Despliegue de algoritmos avanzados de aprendizaje por refuerzo profundo diseñados para coordinar sistemas industriales de control climático altamente complejos.",
+                applications: [
+                    "Predicción en tiempo real de picos de carga térmica en función de variables climáticas meteorológicas externas.",
+                    "Ajuste automatizado continuo de compresores, bombas y flujos de ventilación en instalaciones críticas.",
+                    "Modelado predictivo del flujo de fluidos de enfriamiento en infraestructuras de procesamiento de alta densidad."
+                ],
+                impact: "Reducción autónoma e inmediata del 40% en el consumo energético neto dedicado a las tareas de enfriamiento de centros de datos hiperescala.",
+                cases: "Algoritmos de optimización de Google DeepMind aplicados a sus propios centros globales de cómputo masivo.",
+                regulatory: "Políticas macro de fomento de eficiencia energética industrial y mandatos tecnológicos sostenibles.",
+                trends: "Sistemas industriales autorregulados de forma autónoma mediante modelos de inteligencia artificial en el edge sin intervención humana.",
+                links: [{ name: "DeepMind Impact", url: "https://deepmind.google/discover/blog/deepmind-ai-reduces-google-data-centre-cooling-bill-by-40/" }]
+            },
+            302: {
+                title: "Coordinación Inteligente de Redes Eléctricas (Smart Grids)",
+                category: "Inteligencia Artificial",
+                badgeClass: "bg-amber-950 text-amber-300 border border-amber-800",
+                description: "Sistemas integrados de redes neuronales aplicados para balancear y predecir de forma exacta la oferta y demanda energética dentro de redes de distribución interconectadas.",
+                applications: [
+                    "Pronóstico preciso de la generación eólica y solar intermitente con horas de anticipación.",
+                    "Orquestación dinámica del almacenamiento en baterías industriales y distribución según la demanda en tiempo real.",
+                    "Aislamiento y mitigación inteligente y automatizada de fallas críticas de transmisión eléctrica en redes locales."
+                ],
+                impact: "Maximiza la penetración de fuentes de energía renovable intermitente en las redes nacionales, reduciendo el encendido de plantas de respaldo de combustibles fósiles.",
+                cases: "Proyectos conjuntos de Google DeepMind con la Red Nacional del Reino Unido (UK National Grid).",
+                regulatory: "Estrategias de digitalización del sector energético nacional, políticas de descarbonización de servicios públicos.",
+                trends: "Mercados de distribución energética descentralizados totalmente automatizados mediante agentes inteligentes autónomos.",
+                links: [{ name: "UK National Grid Research", url: "https://www.nationalgrid.com" }]
+            },
+            303: {
+                title: "Clasificación Automatizada de Residuos mediante Visión Artificial",
+                category: "Inteligencia Artificial",
+                badgeClass: "bg-amber-950 text-amber-300 border border-amber-800",
+                description: "Sistemas robóticos industriales equipados con algoritmos de visión por computadora optimizados para segregar materiales reciclables a velocidades sobrehumanas.",
+                applications: [
+                    "Identificación y separación de plásticos según resinas poliméricas específicas en bandas transportadoras.",
+                    "Clasificación automática de metales, cartón y componentes en plantas masivas de reciclaje urbano.",
+                    "Sistemas ópticos de auditoría en tiempo real del grado de contaminación de flujos de residuos."
+                ],
+                impact: "Logro de precisiones de hasta un 95% en tareas de separación de residuos mixtos complejos a altas velocidades industriales de procesamiento.",
+                cases: "AMP Robotics (Plataformas robóticas AMP Cortex desplegadas globalmente en centros de reciclaje masivos).",
+                regulatory: "Políticas y normativas estrictas de incremento de tasas nacionales de reciclaje obligatorio urbano.",
+                trends: "Sistemas multisensoriales que combinan espectrometría avanzada con visión profunda para clasificar aleaciones metálicas raras.",
+                links: [{ name: "AMP Robotics Tech", url: "https://www.amprobotics.com" }]
+            },
+            304: {
+                title: "Agricultura Sostenible de Precisión impulsada por IA",
+                category: "Inteligencia Artificial",
+                badgeClass: "bg-amber-950 text-amber-300 border border-amber-800",
+                description: "Aplicación de modelos analíticos predictivos e imágenes satelitales / drones para optimizar de forma milimétrica el uso de recursos críticos en el sector agrícola.",
+                applications: [
+                    "Sistemas de pulverización selectiva dirigida que aplican herbicidas únicamente sobre malezas identificadas.",
+                    "Modelado inteligente de humedad del suelo para control y automatización óptima del riego.",
+                    "Detección analítica temprana de brotes de plagas mediante procesamiento de visión aérea en cultivos masivos."
+                ],
+                impact: "Reducción del 77% en el volumen total de aplicación de herbicidas químicos e insumos, previniendo la contaminación de acuíferos locales.",
+                cases: "John Deere (Tecnología See & Spray), IBM Watson Agriculture, plataformas agrotech integradas globales.",
+                regulatory: "Directivas de reducción del uso de pesticidas, normativas globales de conservación y protección del suelo.",
+                trends: "Flotas de micro-rovers autónomos en campo impulsados por IA dedicados al mantenimiento regenerativo de suelos agrícolas.",
+                links: [{ name: "John Deere Innovation", url: "https://www.deere.com" }]
+            },
+            305: {
+                title: "Análisis del Consumo Energético de Modelos de Lenguaje Grandes",
+                category: "Inteligencia Artificial",
+                badgeClass: "bg-amber-950 text-amber-300 border border-amber-800",
+                description: "Auditoría, cuantificación e investigación crítica sobre el inmenso gasto energético y la huella ecológica derivados del entrenamiento y ejecución de modelos masivos.",
+                applications: [
+                    "Cálculo exacto del consumo eléctrico de clusters masivos de procesamiento de GPU durante fases de entrenamiento.",
+                    "Evaluaciones de la huella de carbono por consulta individual procesada en arquitecturas generativas.",
+                    "Modelado predictivo del crecimiento de la demanda energética de centros de datos por cargas dedicadas a la IA."
+                ],
+                impact: "Visibilización e identificación de consumos masivos de hasta 1,287 MWh de electricidad consumidos en el entrenamiento basal de modelos fundacionales clásicos como GPT-3.",
+                cases: "Estudios publicados de la Universidad de Massachusetts Amherst, reportes abiertos de huella energética de Hugging Face.",
+                regulatory: "Exigencias de transparencia energética para modelos fundacionales contempladas en la Ley de IA de la UE (EU AI Act).",
+                trends: "Inclusión obligatoria de fichas de impacto energético indexadas en todos los repositorios públicos de modelos de IA.",
+                links: [{ name: "Hugging Face Ethics", url: "https://huggingface.co" }]
+            },
+            306: {
+                title: "Estrategias de Mitigación Energética (TinyML y Cuantización)",
+                category: "Inteligencia Artificial",
+                badgeClass: "bg-amber-950 text-amber-300 border border-amber-800",
+                description: "Técnicas avanzadas de optimización algorítmica e ingeniería de software para reducir drásticamente el peso numérico y el consumo energético de los modelos de IA.",
+                applications: [
+                    "Cuantización de parámetros (pasar representaciones de precisión flotante de 32 bits a enteros de 8 o 4 bits).",
+                    "Destilación de conocimiento para transferir la capacidad de modelos masivos a arquitecturas ligeras eficientes.",
+                    "Despliegue de modelos de aprendizaje embebidos directamente en microcontroladores de ultra bajo consumo (TinyML)."
+                ],
+                impact: "Permite la ejecución de modelos de inteligencia artificial consumiendo milivatios de potencia energética directa, habilitando el procesamiento local seguro.",
+                cases: "Hardware especializado de Google TPU v5e, microarquitecturas eficientes de NVIDIA, implementaciones de TinyML Foundation.",
+                regulatory: "Estándares internacionales de eficiencia energética en software, lineamientos técnicos globales de Green AI.",
+                trends: "Desarrollo de procesadores neuromórficos avanzados que imitan la eficiencia biológica del cerebro humano a gran escala.",
+                links: [{ name: "TinyML Foundation", url: "https://www.tinyml.org" }]
+            },
+            307: {
+                title: "Ética, Gobernanza y Ley de Inteligencia Artificial de la UE",
+                category: "Inteligencia Artificial",
+                badgeClass: "bg-amber-950 text-amber-300 border border-amber-800",
+                description: "Marcos legales vinculantes y códigos éticos internacionales estructurados para regular el desarrollo sustentable y seguro de la inteligencia artificial, evitando el greenwashing.",
+                applications: [
+                    "Auditorías algorítmicas de cumplimiento legal obligatorio para sistemas catalogados de alto riesgo.",
+                    "Implementación de marcos de gestión de riesgos tecnológicos empresariales unificados.",
+                    "Despliegue de sellos de sostenibilidad veroficados para algoritmos industriales y de consumo."
+                ],
+                impact: "Establece por primera vez en la historia penalizaciones jurídicas y estándares de transparencia ecológica obligatorios para los desarrolladores globales de modelos masivos.",
+                cases: "Ley de Inteligencia Artificial de la Unión Europea (EU AI Act), Marco de Gestión de Riesgos de IA del NIST (AI RMF).",
+                regulatory: "EU AI Act, Principios éticos de la IA de la UNESCO, directrices federales y nacionales de gobernanza digital.",
+                trends: "Surgimiento de agencias gubernamentales dedicadas en exclusiva a la auditoría de impactos e integridad algorítmica.",
+                links: [{ name: "EU AI Act Compliance", url: "https://www.artificialintelligenceact.eu" }]
+            },
+
+            // PILAR 4: INTEGRACIÓN Y SINERGIAS
+            401: {
+                title: "Entrenamiento Inteligente en Nubes Carbon-Aware",
+                category: "Sinergias",
+                badgeClass: "bg-indigo-950 text-indigo-300 border border-indigo-800",
+                description: "Sinergia operativa directa donde las cargas computacionales masivas de entrenamiento de IA se desplazan dinámicamente en tiempo y espacio hacia zonas con exceso de energía renovable.",
+                applications: [
+                    "Orquestación algorítmica que pausa tareas de entrenamiento no urgentes si la red local se satura de carbón.",
+                    "Migración automatizada de cargas virtuales entre centros de datos globales persiguiendo la luz solar o vientos fuertes.",
+                    "Sincronización de clusters de cómputo con las APIs meteorológicas de disponibilidad de generación limpia."
+                ],
+                impact: "Abate hasta en un 50% las emisiones netas de carbono asociadas al procesamiento masivo de datos sin alterar los tiempos de entrega finales de desarrollo.",
+                cases: "Plataformas de orquestación de Google Cloud y frameworks experimentales de Green Software Engineering.",
+                regulatory: "Estándares de Green Software Foundation, metodologías de reporte de huella digital Scope 3.",
+                trends: "Automatización total de arquitecturas nativas cloud totalmente integradas con contratos inteligentes energéticos.",
+                links: [{ name: "Green Software Foundation", url: "https://greensoftware.foundation" }]
+            },
+            402: {
+                title: "Trazabilidad Inmutable del Ciclo de Vida (IoT + Blockchain)",
+                category: "Sinergias",
+                badgeClass: "bg-indigo-950 text-indigo-300 border border-indigo-800",
+                description: "Convergencia de sensores físicos inteligentes e infraestructura de contabilidad distribuida para registrar de forma inalterable la historia y procedencia de materiales valiosos.",
+                applications: [
+                    "Pasaportes de baterías de vehículos eléctricos que registran procedencia minera, degradación y ciclos de uso.",
+                    "Monitoreo ininterrumpido mediante sensores IoT de la cadena de custodia de metales críticos de e-waste.",
+                    "Sistemas de certificación de origen de materias primas libres de deforestación para cadenas de suministro."
+                ],
+                impact: "Garantiza la erradicación del fraude en la cadena de reciclaje y asegura que los componentes se reincorporen verdaderamente a flujos circulares puros.",
+                cases: "Iniciativas del World Economic Forum, consorcios automotrices globales para el pasaporte de baterías.",
+                regulatory: "Mandato del Pasaporte Digital de Productos de la Unión Europea dentro de las regulaciones de ecodiseño.",
+                trends: "Contratos inteligentes auto-ejecutables que liquidan pagos financieros verdes automáticamente al verificar el reciclaje físico del insumo.",
+                links: [{ name: "WEF Blockchain", url: "https://www.weforum.org" }]
+            },
+            403: {
+                title: "Convergencia de Redes 5G y Cómputo Perimetral (Edge)",
+                category: "Sinergias",
+                badgeClass: "bg-indigo-950 text-indigo-300 border border-indigo-800",
+                description: "Estructura de telecomunicaciones de ultra-baja latencia que habilita el procesamiento local analítico inmediato, minimizando el tráfico masivo e ineficiente hacia la nube central.",
+                applications: [
+                    "Procesamiento local de flujos de video industrial para control analítico de calidad y seguridad en plantas operativas.",
+                    "Redes privadas de conectividad en ciudades inteligentes para coordinar sistemas automáticos de transporte masivo.",
+                    "Sensores perimetrales agrícolas que analizan y toman decisiones de riego en sitio sin requerir conectividad de satélite continua."
+                ],
+                impact: "Reduce sustancialmente el consumo energético global de transmisión en las redes troncales de internet al descentralizar el procesamiento analítico primario.",
+                cases: "Despliegues industriales de telecomunicaciones avanzados por firmas globales y operadores nacionales de red.",
+                regulatory: "Estándares internacionales de telecomunicaciones del 3GPP, regulaciones de eficiencia de redes de comunicación.",
+                trends: "Evolución hacia arquitecturas de red 6G con capas nativas integradas de optimización de potencia y balance ambiental.",
+                links: [{ name: "3GPP Tech", url: "https://www.3gpp.org" }]
+            },
+            404: {
+                title: "Computación Cuántica y Simulaciones Ambientales Avanzadas",
+                category: "Sinergias",
+                badgeClass: "bg-indigo-950 text-indigo-300 border border-indigo-800",
+                description: "Aprovechamiento de la mecánica cuántica para procesar simulaciones moleculares y logísticas masivas que resultan completamente intratables para supercomputadoras clásicas.",
+                applications: [
+                    "Simulación cuántica exacta de catalizadores químicos avanzados para acelerar la captura directa de carbono del aire.",
+                    "Optimización matemática total de rutas de flotas logísticas globales para erradicar el kilometraje en vacío.",
+                    "Modelado molecular de nuevos materiales biodegradables sustitutos puros de polímeros plásticos complejos."
+                ],
+                impact: "Tiene el potencial disruptivo de descubrir catalizadores químicos capaces de abatir el consumo energético en la producción de fertilizantes (proceso Haber-Bosch) en porcentajes masivos.",
+                cases: "Líneas de investigación cuántica aplicada de IBM Quantum, Microsoft Project Q y firmas globales de logística.",
+                regulatory: "Estrategias nacionales y hojas de ruta gubernamentales de desarrollo de soberanía en tecnologías cuánticas avanzadas.",
+                trends: "Co-diseño algorítmico que fusiona redes neuronales profundas con capas de procesamiento cuántico nativo.",
+                links: [{ name: "IBM Quantum Sast", url: "https://www.ibm.com/quantum" }]
+            },
+            405: {
+                title: "Biocomputación y Almacenamiento Masivo en ADN Sintético",
+                category: "Sinergias",
+                badgeClass: "bg-indigo-950 text-indigo-300 border border-indigo-800",
+                description: "Paradigma informático revolucionario enfocado en la codificación y preservación de información digital utilizando secuencias de bases nitrogenadas de ADN sintético de densidad extrema.",
+                applications: [
+                    "Archivo de datos históricos corporativos a muy largo plazo (Cold Data) en matrices orgánicas sintéticas estables.",
+                    "Desarrollo de bio-sensores moleculares capaces de procesar señales lógicas básicas dentro de ecosistemas vivos.",
+                    "Arquitecturas informáticas bio-inspiradas libres del uso de metales pesados o tierras raras conductoras tradicionales."
+                ],
+                impact: "Permite almacenar exabytes de información digital en volúmenes físicos mínimos de carácter orgánico, eliminando de raíz la necesidad de operar millones de discos duros magnéticos energizados.",
+                cases: "Proyectos avanzados de investigación de Microsoft Research (Project Silica / DNA Storage), laboratorios académicos globales.",
+                regulatory: "Marcos éticos internacionales de bioseguridad, convenios globales sobre manipulación de material genético sintético.",
+                trends: "Sistemas de lectura y escritura molecular automatizada integrados directamente a infraestructuras de centros de datos comerciales del futuro.",
+                links: [{ name: "Microsoft Research Silica", url: "https://www.microsoft.com/en-us/research/project/project-silica/" }]
+            },
+            406: {
+                title: "Hacia una Economía Regenerativa de Base Tecnológica",
+                category: "Sinergias",
+                badgeClass: "bg-indigo-950 text-indigo-300 border border-indigo-800",
+                description: "Evolución filosófica y de ingeniería que trasciende el concepto de neutralidad o circularidad pasiva, buscando que el software y la infraestructura sanen y enriquezcan activamente los ecosistemas locales.",
+                applications: [
+                    "Sistemas algorítmicos generativos que diseñan de forma autónoma materiales arquitectónicos con huella negativa neta.",
+                    "Redes de intercambio de valor circular totalmente autónomas operadas por contratos inteligentes descentralizados libres.",
+                    "Plataformas integradas que calculan y financian de forma automática la restauración activa de ecosistemas biológicos en sitio."
+                ],
+                impact: "Prepara de forma crítica el tejido de la infraestructura informática mundial ante las proyecciones globales que estiman consumos masivos de energía por el auge del sector inteligencia artificial.",
+                cases: "Ecosistemas avanzados de codiseño industrial como Siemens Xcelerator, plataformas sostenibles integradas empresariales SAP.",
+                regulatory: "Evolución y desarrollo de las futuras familias normativas ISO mundiales sobre sistemas de economía regenerativa integral.",
+                trends: "Despliegue operativo a macro escala de plataformas holísticas bajo el esquema de Circularidad como Servicio (CaaS) internacional.",
+                links: [{ name: "Siemens Sustainability", url: "https://www.siemens.com" }]
+            }
+        };
+
+        // ESTRUCTURA VISUAL DE LA RED DE NODOS (CAPA 1, 2 Y 3)
+        const nodes = new vis.DataSet([
+            // NIVEL 1: LOS 4 PILARES ESTRUCTURALES PRINCIPALES
+            { id: 1, label: "1. ECONOMÍA CIRCULAR\nEN TECNOLOGÍA", group: "circular", size: 38, font: { bold: true, color: "#fff", size: 14 } },
+            { id: 2, label: "2. CLOUD COMPUTING\nSOSTENIBLE", group: "cloud", size: 38, font: { bold: true, color: "#fff", size: 14 } },
+            { id: 3, label: "3. INTELIGENCIA ARTIFICIAL\nPARA LA SUSTENTABILIDAD", group: "ia", size: 38, font: { bold: true, color: "#fff", size: 14 } },
+            { id: 4, label: "4. INTEGRACIÓN Y\nSINERGIAS HOLÍSTICAS", group: "sinergias", size: 42, font: { bold: true, color: "#fff", size: 15 }, shape: "diamond" },
+
+            // NIVEL 2 Y 3: CONCEPTOS E INVESTIGACIONES COMPLETAS EXIGIDAS
+            // Pilar 1: Nodos Perimetrales (Economía Circular)
+            { id: 101, label: "Importancia de la\nEconomía Circular", group: "circular", size: 24 },
+            { id: 102, label: "Principios Operativos\nMatriz 9R", group: "circular", size: 24 },
+            { id: 103, label: "Diferencias Clave:\nLineal vs Circular", group: "circular", size: 24 },
+            { id: 104, label: "Hardware Sostenible\ny Modularidad", group: "circular", size: 24 },
+            { id: 105, label: "Gestión E-Waste y\nProcesos de Reciclaje", group: "circular", size: 24 },
+            { id: 106, label: "Mitigación de la\nObsolescencia Programada", group: "circular", size: 24 },
+            { id: 107, label: "Renovables en\nManufactura de Hardware", group: "circular", size: 24 },
+            { id: 108, label: "Casos de Éxito e\nImpacto en México", group: "circular", size: 24 },
+
+            // Pilar 2: Nodos Perimetrales (Cloud Sostenible)
+            { id: 201, label: "Data Centers de\nHiperescala Eficientes", group: "cloud", size: 24 },
+            { id: 202, label: "Energías Limpias y\nContratos PPA", group: "cloud", size: 24 },
+            { id: 203, label: "Compromisos Net-Zero\ny Carbono Neutralidad", group: "cloud", size: 24 },
+            { id: 204, label: "Modelos Arquitectónicos:\nIaaS vs SaaS", group: "cloud", size: 24 },
+            { id: 205, label: "Serverless Computing\ny Edge Sostenible", group: "cloud", size: 24 },
+            { id: 206, label: "Plataformas de Contabilidad\nde Carbono Cloud", group: "cloud", size: 24 },
+            { id: 207, label: "Certificaciones Globales\nLEED, ESG e Informes", group: "cloud", size: 24 },
+
+            // Pilar 3: Nodos Perimetrales (Inteligencia Artificial)
+            { id: 301, label: "Optimización Térmica\nDeepMind Cooling", group: "ia", size: 24 },
+            { id: 302, label: "Smart Grids y\nRedes Eléctricas con IA", group: "ia", size: 24 },
+            { id: 303, label: "Clasificación E-Waste\ncon Visión Artificial", group: "ia", size: 24 },
+            { id: 304, label: "Agricultura Sostenible\nde Precisión", group: "ia", size: 24 },
+            { id: 305, label: "Consumo Energético\nde LLMs (GPT-3)", group: "ia", size: 24 },
+            { id: 306, label: "Mitigación: TinyML\ny Cuantización", group: "ia", size: 24 },
+            { id: 307, label: "Gobernanza, Ética y\nLey de IA de la UE", group: "ia", size: 24 },
+
+            // Pilar 4: Nodos Perimetrales (Sinergias y Tendencias Futuras)
+            { id: 401, label: "Entrenamiento en\nNubes Carbon-Aware", group: "sinergias", size: 24 },
+            { id: 402, label: "Trazabilidad Inmutable:\nIoT + Blockchain", group: "sinergias", size: 24 },
+            { id: 403, label: "Convergencia de Redes\n5G + Edge Computing", group: "sinergias", size: 24 },
+            { id: 404, label: "Quantum Computing y\nSimulación Ambiental", group: "sinergias", size: 24 },
+            { id: 405, label: "Biocomputación y\nAlmacenamiento en ADN", group: "sinergias", size: 24 },
+            { id: 406, label: "Economía Regenerativa\nSistémica del Futuro", group: "sinergias", size: 24 }
+        ]);
+
+        // RELACIONES Y ENLACES DE CONEXIÓN DE LA RED (GROSORES DE FUERZA DIFERENCIADOS)
+        const edges = new vis.DataSet([
+            // Sinergias estructurales críticas de nivel 1 con el nodo central (Grosor Máximo = 5.5)
+            { from: 1, to: 4, width: 5.5, color: { color: "#10b981", opacity: 0.85 }, label: "Sinergia Circular" },
+            { from: 2, to: 4, width: 5.5, color: { color: "#0ea5e9", opacity: 0.85 }, label: "Sinergia Nube" },
+            { from: 3, to: 4, width: 5.5, color: { color: "#f59e0b", opacity: 0.85 }, label: "Sinergia Algorítmica" },
+
+            // Enlaces troncales de los Pilares hacia sus respectivos conceptos e investigaciones (Grosor = 2.5)
+            { from: 1, to: 101, width: 2.5 }, { from: 1, to: 102, width: 2.5 }, { from: 1, to: 103, width: 2.5 },
+            { from: 1, to: 104, width: 2.5 }, { from: 1, to: 105, width: 2.5 }, { from: 1, to: 106, width: 2.5 },
+            { from: 1, to: 107, width: 2.5 }, { from: 1, to: 108, width: 2.5 },
+
+            { from: 2, to: 201, width: 2.5 }, { from: 2, to: 202, width: 2.5 }, { from: 2, to: 203, width: 2.5 },
+            { from: 2, to: 204, width: 2.5 }, { from: 2, to: 205, width: 2.5 }, { from: 2, to: 206, width: 2.5 },
+            { from: 2, to: 207, width: 2.5 },
+
+            { from: 3, to: 301, width: 2.5 }, { from: 3, to: 302, width: 2.5 }, { from: 3, to: 303, width: 2.5 },
+            { from: 3, to: 304, width: 2.5 }, { from: 3, to: 305, width: 2.5 }, { from: 3, to: 306, width: 2.5 },
+            { from: 3, to: 307, width: 2.5 },
+
+            { from: 4, to: 401, width: 2.8, color: "#818cf8" }, { from: 4, to: 402, width: 2.8, color: "#818cf8" },
+            { from: 4, to: 403, width: 2.8, color: "#818cf8" }, { from: 4, to: 404, width: 2.8, color: "#818cf8" },
+            { from: 4, to: 405, width: 2.8, color: "#818cf8" }, { from: 4, to: 406, width: 2.8, color: "#818cf8" },
+
+            // Relaciones cruzadas de interdependencia sistémica directa (Líneas Discontinuas = 2)
+            { from: 301, to: 201, width: 2, dashed: true, color: "#f59e0b", label: "IA optimiza Infraestructura Cloud" },
+            { from: 401, to: 305, width: 2, dashed: true, color: "#6366f1", label: "Mitigación de Huella de LLMs" },
+            { from: 303, to: 105, width: 2, dashed: true, color: "#10b981", label: "Clasificación Automatizada" },
+            { from: 402, to: 104, width: 2, dashed: true, color: "#6366f1", label: "Seguimiento Pasaporte de Componentes" }
+        ]);
+
+        // INICIALIZACIÓN Y CONFIGURACIÓN DEL LIENZO DENSAMENTE DISTRIBUIDO
+        const container = document.getElementById("network-container");
+        const data = { nodes: nodes, edges: edges };
+        
+        const options = {
+            nodes: {
+                shape: "dot",
+                font: { 
+                    face: "Segoe UI, -apple-system, BlinkMacSystemFont", 
+                    color: "#f8fafc", 
+                    size: 11,
+                    strokeWidth: 4.5,       // Escudo perimetral de texto anti-encimamiento de líneas
+                    strokeColor: "#0f172a"  // Enlaza perfectamente con la tonalidad del canvas oscuro
+                },
+                borderWidth: 2,
+                shadow: { enabled: true, color: "rgba(0,0,0,0.5)", size: 6 }
+            },
+            edges: {
+                color: { color: "#334155", highlight: "#38bdf8", hover: "#475569" },
+                smooth: { type: "continuous", roundness: 0.4 },
+                arrows: { to: { enabled: false } },
+                font: {
+                    face: "Segoe UI",
+                    size: 9,
+                    color: "#94a3b8",
+                    strokeWidth: 3,         // Limpieza tipográfica sobre las líneas cruzadas
+                    strokeColor: "#0f172a"
+                }
+            },
+            groups: {
+                circular: { color: { background: "#059669", border: "#10b981", highlight: { background: "#10b981", border: "#34d399" } } },
+                cloud: { color: { background: "#0284c7", border: "#0ea5e9", highlight: { background: "#0ea5e9", border: "#38bdf8" } } },
+                ia: { color: { background: "#d97706", border: "#f59e0b", highlight: { background: "#f59e0b", border: "#fbbf24" } } },
+                sinergias: { color: { background: "#4f46e5", border: "#6366f1", highlight: { background: "#6366f1", border: "#818cf8" } } }
+            },
+            physics: {
+                // Algoritmo de fuerzas físicas masivas modificado para evitar amontonamiento periférico
+                barnesHut: { 
+                    gravitationalConstant: -14000, // Fuerza expansiva drásticamente aumentada (frenado de encimamiento)
+                    centralGravity: 0.2, 
+                    springLength: 220,             // Estiramiento de conectores para dar aire a las etiquetas de texto
+                    springConstant: 0.04 
+                },
+                stabilization: { iterations: 260 }
+            },
+            interaction: { hover: true, tooltipDelay: 200, zoomView: true, dragView: true }
+        };
+
+        const network = new vis.Network(container, data, options);
+
+        // CONTROLADOR DE EVENTOS: DISPARADOR DEL MODAL DE DETALLE (NIVEL 3)
+        network.on("click", function (params) {
+            if (params.nodes.length > 0) {
+                const nodeId = params.nodes[0];
+                const dataDetail = nodesDataDetail[nodeId];
+                if (dataDetail) {
+                    openModal(dataDetail);
+                }
+            }
+        });
+
+        // CONTROLADORES INTERACTIVOS DE LA UI
+        function openModal(details) {
+            document.getElementById("modal-title").innerText = details.title;
+            
+            const badge = document.getElementById("modal-category-badge");
+            badge.innerText = details.category;
+            badge.className = "text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full " + details.badgeClass;
+
+            document.getElementById("modal-description").innerText = details.description;
+
+            // Inyección dinámica de aplicaciones prácticas (lista estructurada con viñetas)
+            const appsList = document.getElementById("modal-applications");
+            appsList.innerHTML = "";
+            details.applications.forEach(app => {
+                const li = document.createElement("li");
+                li.className = "flex items-start gap-2";
+                li.innerHTML = `<span class="text-emerald-400 font-bold">•</span> <span>${app}</span>`;
+                appsList.appendChild(li);
+            });
+
+            document.getElementById("modal-impact").innerText = details.impact;
+            document.getElementById("modal-cases").innerText = details.cases;
+            document.getElementById("modal-regulatory").innerText = details.regulatory;
+            document.getElementById("modal-trends").innerText = details.trends;
+
+            // Inyección dinámica de enlaces oficiales de validación institucional (Fase 4)
+            const linksContainer = document.getElementById("modal-links");
+            linksContainer.innerHTML = "";
+            details.links.forEach(link => {
+                const a = document.createElement("a");
+                a.href = link.url;
+                a.target = "_blank";
+                a.className = "inline-flex items-center gap-1 bg-slate-850 hover:bg-slate-750 text-sky-400 hover:text-sky-300 px-2.5 py-1 rounded-md border border-slate-700 transition font-mono text-[10px]";
+                a.innerHTML = `${link.name} <i data-lucide="external-link" class="w-3 h-3"></i>`;
+                linksContainer.appendChild(a);
+            });
+
+            // Apertura fluida con transición CSS
+            const modal = document.getElementById("info-modal");
+            modal.classList.remove("hidden");
+            setTimeout(() => {
+                modal.children[0].classList.remove("scale-95");
+                modal.children[0].classList.add("scale-100");
+            }, 10);
+            
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById("info-modal");
+            modal.children[0].classList.remove("scale-100");
+            modal.children[0].classList.add("scale-95");
+            setTimeout(() => {
+                modal.classList.add("hidden");
+            }, 150);
+        }
+
+        // Cierre de ventana emergente seguro al detectar clics externos en el fondo difuminado
+        document.getElementById("info-modal").addEventListener("click", function(e) {
+            if (e.target === this) closeModal();
+        });
+
+        // MOTOR DE BÚSQUEDA Y ENFOQUE EN TIEMPO REAL
+        document.getElementById("node-search").addEventListener("input", function (e) {
+            const searchStr = e.target.value.toLowerCase();
+            if (searchStr.trim() === "") {
+                network.fit({ animation: true });
+                return;
+            }
+            const allNodes = nodes.get();
+            const foundNode = allNodes.find(node => node.label.toLowerCase().includes(searchStr));
+            if (foundNode) {
+                network.focus(foundNode.id, { scale: 1.4, animation: { duration: 450 } });
+            }
+        });
+
+        // Inicialización de iconos Lucide primarios de la interfaz
+        lucide.createIcons();
+    </script>
+</body>
+</html>
